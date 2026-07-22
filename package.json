@@ -1,0 +1,30 @@
+{
+  "name": "haveurpin3atit",
+  "version": "1.0.0-rc.1",
+  "description": "Session-scoped Codex and xAI sub-agents for Pi.",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/extension/index.js",
+  "files": ["dist", "src", "test", "receipts", "scripts/upgrade-helper.mjs", "release-manifest.json", "release-manifest.sig", "README.md", "SECURITY.md", "CHANGELOG.md", "LICENSE"],
+  "keywords": ["pi-package", "agents", "codex", "grok"],
+  "pi": { "extensions": ["./dist/extension/index.js"] },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "release:build": "node scripts/build-release.mjs"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "0.80.10",
+    "@earendil-works/pi-tui": "0.80.10"
+  },
+  "dependencies": { "typebox": "^1.0.0" },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "0.80.10",
+    "@earendil-works/pi-tui": "0.80.10",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.6.0"
+  },
+  "engines": { "node": ">=20" }
+}
